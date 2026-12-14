@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-094959-7990-SaganSundaramQuestion67ResidueShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2f2eb50f76cbf9483b5faa13fb35a809fde53faa6c4409abb60d877b45a966f6",
+      "source": {
+        "revision": "4d6c7f6fcf6be13744c137184c2697b6be3cb4b0",
+        "path": "README.md",
+        "sha256": "d1d14831cf8cb40369d638fcd246631d3cb7158ef79ec1452f52fcfb3b133a1a",
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "The second question of Question 6.7, at the beginning of printed and PDF page 41. The residue condition, the adjoined bottom, and the example with maximal chains of unequal lengths are in the preceding paragraph on page 40.",
+        "prior_credit": "Sagan and Sundaram posed the question and exhibited maximal chains of different lengths at residue two, modulus three, and size fourteen. The shellability criterion uses Björner and Wachs’s definition for nonpure simplicial complexes."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $P_{n,d,r}$ consist of a fresh minimum $\\hat 0$ and the ordered set partitions $(B_1,\\ldots,B_\\ell)$ of $[n]=\\{1,\\ldots,n\\}$ into nonempty blocks with $|B_a|\\equiv r\\pmod d$ for every $a$. The order on the partitions is inherited from ordered refinement. Thus $\\omega\\leq\\psi$ if $\\psi$ is obtained by taking unions of consecutive blocks of $\\omega$, in their original order.\n\nDelete $\\hat 0$ and, when it exists, the one-block maximum $([n])$. The faces of the resulting order complex are the chains of the remaining poset, including the empty chain. Its facets are the inclusion-maximal chains. A nonpure shelling is an enumeration $F_1,\\ldots,F_m$ of all facets without repetition such that for every $i<j$ there are $k<j$ and $v\\in F_j$ with\n$$F_i\\cap F_j\\subseteq F_k\\cap F_j=F_j\\setminus\\{v\\}.$$\n\nIs $P_{n,d,r}$ shellable in this sense for every $n,d,r$ in the stated range?",
+          "title": "Sagan and Sundaram’s Question 6.7 (Second Part) on Shellability",
+          "value": "The question asks for a shelling of the order complexes of the residue-restricted ordered partition posets, including those whose maximal chains have different lengths."
+        },
+        "zh": {
+          "statement": "令 $P_{n,d,r}$ 由新添的最小元 $\\hat 0$ 和 $[n]=\\{1,\\ldots,n\\}$ 的有序集合分拆 $(B_1,\\ldots,B_\\ell)$ 构成。各块非空，且对每个 $a$ 都有 $|B_a|\\equiv r\\pmod d$。分拆间沿用有序细化序。若 $\\psi$ 可由 $\\omega$ 将连续的块取并并保持原有顺序得到，则 $\\omega\\leq\\psi$。\n\n删去 $\\hat 0$，并在单块最大元 $([n])$ 存在时也删去它。余下偏序的链构成序复形的面，其中包含空链。该复形的极大面是按包含关系极大的链。非纯壳序是所有极大面的一次无重复枚举 $F_1,\\ldots,F_m$，对每个 $i<j$，都存在 $k<j$ 和 $v\\in F_j$，使得\n$$F_i\\cap F_j\\subseteq F_k\\cap F_j=F_j\\setminus\\{v\\}.$$\n\n对给定范围内的每个 $n,d,r$，$P_{n,d,r}$ 在此意义下都可壳吗？",
+          "title": "Sagan 与 Sundaram 的问题 6.7 第二问：有序分拆偏序的可壳性",
+          "value": "原题询问按余数限制块大小后得到的有序分拆偏序的序复形是否可壳，范围包括极大链长度不一的情形。"
+        }
+      }
+    }
+  }
 }
