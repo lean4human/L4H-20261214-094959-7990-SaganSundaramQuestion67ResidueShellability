@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2f2eb50f76cbf9483b5faa13fb35a809fde53faa6c4409abb60d877b45a966f6",
-      "source": {
-        "revision": "4d6c7f6fcf6be13744c137184c2697b6be3cb4b0",
-        "path": "README.md",
-        "sha256": "d1d14831cf8cb40369d638fcd246631d3cb7158ef79ec1452f52fcfb3b133a1a",
-        "authors": [
-          "Bruce E. Sagan",
-          "Sheila Sundaram"
-        ],
-        "locator": "The second question of Question 6.7, at the beginning of printed and PDF page 41. The residue condition, the adjoined bottom, and the example with maximal chains of unequal lengths are in the preceding paragraph on page 40.",
-        "prior_credit": "Sagan and Sundaram posed the question and exhibited maximal chains of different lengths at residue two, modulus three, and size fourteen. The shellability criterion uses Björner and Wachs’s definition for nonpure simplicial complexes."
-      },
       "reading": {
         "en": {
           "statement": "Let $P_{n,d,r}$ consist of a fresh minimum $\\hat 0$ and the ordered set partitions $(B_1,\\ldots,B_\\ell)$ of $[n]=\\{1,\\ldots,n\\}$ into nonempty blocks with $|B_a|\\equiv r\\pmod d$ for every $a$. The order on the partitions is inherited from ordered refinement. Thus $\\omega\\leq\\psi$ if $\\psi$ is obtained by taking unions of consecutive blocks of $\\omega$, in their original order.\n\nDelete $\\hat 0$ and, when it exists, the one-block maximum $([n])$. The faces of the resulting order complex are the chains of the remaining poset, including the empty chain. Its facets are the inclusion-maximal chains. A nonpure shelling is an enumeration $F_1,\\ldots,F_m$ of all facets without repetition such that for every $i<j$ there are $k<j$ and $v\\in F_j$ with\n$$F_i\\cap F_j\\subseteq F_k\\cap F_j=F_j\\setminus\\{v\\}.$$\n\nIs $P_{n,d,r}$ shellable in this sense for every $n,d,r$ in the stated range?",
@@ -36,7 +23,44 @@
           "title": "Sagan 与 Sundaram 的问题 6.7 第二问：有序分拆偏序的可壳性",
           "value": "原题询问按余数限制块大小后得到的有序分拆偏序的序复形是否可壳，范围包括极大链长度不一的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "规模零无真正分拆。0 < n < r 也无合格分拆，n = r 仅有删掉的单块。顶元不存在时保留全部真正分拆。无顶点的复形含唯一空极大面，壳序枚举取一个指标即可。",
+        "correspondence": {
+          "conclusion": "存在一个含全部极大面的无重复有限枚举。每对先后极大面都要找到一个更早的极大面，使其与当前面的交为从当前面删去一个顶点所得的面，且覆盖原先的交。",
+          "correspondence": "正块数满射的序号纤维给出有序划分，块序上的单调满射给出连续段合并。删端点后的链由两两可比的有限集合给出，包含极大性、枚举及交集判据均逐项对应。",
+          "definitions": "第 2 页的有序细化给出相邻保序并块，第 3 页规定规模零没有分拆，第 9 页给出有界情形的序复形，第 32 页说明同余限制沿用诱导序。Björner–Wachs 的非纯判据明确了极大面次序。",
+          "hypotheses": "对所有非负 n 和标准余数 1 < r < d 提问。d 和 r 由不等式保证为正。全局规模同余仅用于定位何时删单块顶元，块数与规模的同余由每块条件推出。",
+          "reviewer": "site-review-6QbJ08JarysqFhZXUZc_dgBLmRfpXito6K_y-6OroV8",
+          "scope": "覆盖问题 6.7 的第二问。第 40 页的非分级例子解释为何允许非纯极大面。第 41 页同一问题编号的第一问是 Möbius 函数，第三问是同调表示。",
+          "source_statement": "arXiv:2506.23355v3 的印刷及 PDF 第 41 页开首，问题 6.7 的中间一句 “Is it shellable?”。所指偏序由第 40 页末段的块大小同余限制、新添底元和例子确定。"
+        },
+        "dependencies": "题面归属 Sagan 与 Sundaram，非纯交集判据归属 Björner 与 Wachs。冻结 Lean 文件从 Mathlib 取自然数、有限序号、有限集等原语。论文定理 2.7 只覆盖整除情形，第 6 节定理 6.1、6.3 至 6.5 处理余数一，固定上游 question_2_5_exact 陈述另一组 Möbius 公式的等价。",
+        "domains": "Fin n 的从零起编号经加一对应论文的 [n]。d,r 的整数域在两个严格不等式下与自然数域等价。有限满射保证块数至多 n，因此分拆、链和极大面均为有限族。",
+        "evidence": {
+          "audit_sha256": "004e522152290df5fdd8e649c9ceb1e9a093ab13c216ee97ebc5ef2793513811",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73408a1242bbd635b194cb24c57441d851fbdaccd19565056e1d9bdb04798bf7"
+        },
+        "nonvacuity": "取 n = 4、d = 3、r = 2，两个有序二元块给出六个单点极大面且无顶元。取论文的 n = 14、d = 3、r = 2，删去端点后有大小分别为一和二的极大面，且部分二顶点极大面相交。",
+        "preparer": "site-publication-4d6c7f6fcf6be13744c137184c2697b6be3cb4b0",
+        "reviewer": "site-review-6QbJ08JarysqFhZXUZc_dgBLmRfpXito6K_y-6OroV8",
+        "source_sha256": "d1d14831cf8cb40369d638fcd246631d3cb7158ef79ec1452f52fcfb3b133a1a",
+        "target_digest": "2f2eb50f76cbf9483b5faa13fb35a809fde53faa6c4409abb60d877b45a966f6"
+      },
+      "source": {
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "The second question of Question 6.7, at the beginning of printed and PDF page 41. The residue condition, the adjoined bottom, and the example with maximal chains of unequal lengths are in the preceding paragraph on page 40.",
+        "path": "README.md",
+        "prior_credit": "Sagan and Sundaram posed the question and exhibited maximal chains of different lengths at residue two, modulus three, and size fourteen. The shellability criterion uses Björner and Wachs’s definition for nonpure simplicial complexes.",
+        "revision": "4d6c7f6fcf6be13744c137184c2697b6be3cb4b0",
+        "sha256": "d1d14831cf8cb40369d638fcd246631d3cb7158ef79ec1452f52fcfb3b133a1a"
+      },
+      "state": "ready",
+      "target_digest": "2f2eb50f76cbf9483b5faa13fb35a809fde53faa6c4409abb60d877b45a966f6"
     }
   }
 }
